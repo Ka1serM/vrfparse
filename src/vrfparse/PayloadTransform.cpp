@@ -439,6 +439,15 @@ struct Release13_10 {
     }
 };
 
+struct Release13_11 {
+    static constexpr std::uint32_t seedAddend = 0x1a9ce28d;
+    template <class T>
+    static Word<T> step(Word<T> v, const Key<T> k) {
+        v = rotl(rotl(swapAdjacentBits(v), k.turns(6)), k.turns(5)) - k.add(4);
+        return swapAdjacentBits(rotl(v, k.turns(3)));
+    }
+};
+
 struct ReleaseChina13_05 {
     static constexpr std::uint32_t seedAddend = 0xf67761c9;
     template <class T>
@@ -481,6 +490,7 @@ constexpr Release releases[] = {
     {"++Ares-Core+release-13.08", decodeRelease<Release13_08>},
     {"++Ares-Core+release-13.09", decodeRelease<Release13_09>},
     {"++Ares-Core+release-13.10", decodeRelease<Release13_10>},
+    {"++Ares-Core+release-13.11", decodeRelease<Release13_11>},
     {"++Ares-Core+release-china-13.05", decodeRelease<ReleaseChina13_05>},
 };
 
